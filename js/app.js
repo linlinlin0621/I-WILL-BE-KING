@@ -2089,22 +2089,35 @@ const STORAGE_KEY = "bedsheet_sect_xianxia_v2";
     }
     function onCutsceneVideoEnded(jumpStep) {
       window._cutsceneVideoActive = false;
-      if (state.introAuto === false) return;
-      if (typeof state.introEndStep === "number" && (state.introStep || 0) >= state.introEndStep) {
-        skipIntroStory();
-        return;
+      // 影片播完後淡出影片，接著顯示原本的 2D 人物小劇場與令牌舞台
+      const v = document.getElementById("cutsceneVideo");
+      const fb = document.getElementById("cutsceneFallbackLayer");
+      if (v) {
+        v.classList.add("opacity-0", "pointer-events-none");
+        setTimeout(() => { if (v && v.parentNode) v.remove(); }, 400);
       }
-      if (typeof jumpStep === "number") {
-        clearIntroTimers();
-        if (typeof state.introEndStep === "number" && jumpStep > state.introEndStep) {
+      if (fb) fb.classList.remove("hidden", "opacity-0");
+
+      // 如果有開啟自動播放，停留 4.5 秒讓玩家看完人物與對話再自動進下一幕
+      if (state.introAuto === false) return;
+      if (window._introAutoTimer) clearTimeout(window._introAutoTimer);
+      window._introAutoTimer = setTimeout(() => {
+        if (typeof state.introEndStep === "number" && (state.introStep || 0) >= state.introEndStep) {
           skipIntroStory();
           return;
         }
-        state.introStep = jumpStep;
-        render();
-      } else {
-        nextIntroLine();
-      }
+        if (typeof jumpStep === "number") {
+          clearIntroTimers();
+          if (typeof state.introEndStep === "number" && jumpStep > state.introEndStep) {
+            skipIntroStory();
+            return;
+          }
+          state.introStep = jumpStep;
+          render();
+        } else {
+          nextIntroLine();
+        }
+      }, 4500);
     }
     function runIntroEffects(cur, isLast, autoPlay, ep) {
       const vid = document.getElementById("cutsceneVideo");
@@ -2204,7 +2217,7 @@ const STORAGE_KEY = "bedsheet_sect_xianxia_v2";
       state.user.loggedIn = true;
       state.introEp = 1;
       state.introStep = 0;
-      state.introEndStep = 0;
+      state.introEndStep = null;
       state.introAuto = true;
       state.page = "intro";
       state.logs.unshift(`以「${state.user.daoTitle}」之名正式接管被單宗！`);
