@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我要變成被單宗宗主｜喵汪修仙錄</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EE', beige: '#F1E9D8', parchment: '#E6DBC4',
+            bamboo: '#4F7D5A', 'bamboo-light': '#6B9B76', ink: '#1C3B2B',
+            'ink-deep': '#13281D', gold: '#C6993A', 'gold-light': '#E2BE6B',
+            jade: '#D8EAE0', plum: '#6B526E', bronze: '#9C7A3C', charcoal: '#232B24'
+          },
+          fontFamily: {
+            serif: ['"LXGW WenKai TC"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"LXGW WenKai TC"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen bg-cream text-charcoal selection:bg-jade selection:text-ink">
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+  <div id="toastLayer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+  <div id="xpFloatLayer" class="fixed inset-0 pointer-events-none z-50"></div>
+  <div id="modalOverlay" onclick="if(event.target===this) closeModal()" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center bg-[#0D1A13]/74 backdrop-blur-sm pt-6 pb-6 px-3 sm:px-6 overflow-y-auto">
+    <div id="modalCard" class="pavilion-scroll-shell rounded-xl max-w-lg w-full my-auto text-center relative"></div>
+  </div>
+  <div id="appRoot" class="relative z-10 min-h-screen"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/rpg_sprites.js"></script>
+  <script src="js/rpg_world.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
